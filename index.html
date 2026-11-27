@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для Дашеньки ✨ Мой тёплый уголок для тебя</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Шрифты с поддержкой кириллицы: Caveat (рукописный) и Montserrat (основной мягкий) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          colors: {
+            night: '#0d0b14',
+            velvet: '#151122',
+            warmGold: '#ffd599',
+            softRose: '#f7a8b8',
+            peachGlow: '#ffbe98',
+            lavenderMist: '#c8b6ff',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Базовые настройки и тёмный бархатный фон */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0d0b14;
+      color: #f4effa;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 10%, rgba(247, 168, 184, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 30%, rgba(200, 182, 255, 0.09) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 75%, rgba(255, 213, 153, 0.07) 0%, transparent 55%),
+                  linear-gradient(180deg, #0d0b14 0%, #151122 50%, #0d0b14 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Эффект матового стекла (Glassmorphism) */
+    .glass-card {
+      background: rgba(25, 20, 40, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 213, 153, 0.16);
+      box-shadow: 0 12px 32px -8px rgba(5, 3, 12, 0.7),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card-warm {
+      background: linear-gradient(145deg, rgba(42, 27, 46, 0.65) 0%, rgba(25, 20, 40, 0.65) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(247, 168, 184, 0.25);
+      box-shadow: 0 14px 36px -6px rgba(247, 168, 184, 0.12),
+                  inset 0 1px 0 0 rgba(255, 213, 153, 0.14);
+    }
+
+    /* Тёплое свечение текста */
+    .text-glow {
+      text-shadow: 0 0 22px rgba(255, 213, 153, 0.35);
+    }
+
+    .text-rose-glow {
+      text-shadow: 0 0 20px rgba(247, 168, 184, 0.35);
+    }
+
+    /* Анимация пульсации сердечка */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.14); }
+      70% { transform: scale(1); }
+    }
+
+    .animate-heartbeat {
+      display: inline-block;
+      animation: heartbeat 2.4s infinite ease-in-out;
+    }
+
+    /* Плавное появление при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Анимация смены имени в Hero */
+    .name-fade {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .name-fade-out {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+
+    /* Анимация появления карточки пожелания */
+    @keyframes wishPop {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wish-animate {
+      animation: wishPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Анимация тёплой волны при нажатии "Обнять через экран" */
+    @keyframes hugRipple {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    .hug-wave {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 160px;
+      height: 160px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 213, 153, 0.45) 0%, rgba(247, 168, 184, 0.25) 55%, transparent 75%);
+      pointer-events: none;
+      z-index: 60;
+      animation: hugRipple 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Летающие сердечки и искорки */
+    @keyframes floatUpParticle {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      animation: floatUpParticle 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Звёздное небо на фоне */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-softRose/30 selection:text-warmGold">
+
+  <!-- Мерцающие звёздочки на фоне -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Основной мобильный контейнер -->
+  <main class="relative z-10 max-w-md mx-auto px-4 pt-8 pb-20 space-y-10">
+
+    <!-- 1. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="reveal visible pt-4 pb-2 text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-warmGold/90 tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-warmGold animate-ping"></span>
+        <span>Сделано с теплом и заботой</span>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-sm text-lavenderMist/80 font-light">Для самой дорогой и особенной…</p>
+        
+        <!-- Интерактивное имя с плавной сменой и возможностью нажать -->
+        <button id="nameSwitcherBtn" type="button" aria-label="Сменить ласковое имя"
+          class="group block w-full focus:outline-none py-1">
+          <h1 id="affectionateName"
+            class="name-fade font-hand text-5xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-warmGold via-softRose to-peachGlow text-glow leading-tight">
+            Дашенька ✨
+          </h1>
+          <span class="inline-block mt-1 text-[11px] text-white/45 group-active:text-warmGold/80 transition-colors">
+            нажми на имя, солнышко 💛
+          </span>
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 text-left space-y-3 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-softRose/10 blur-2xl pointer-events-none"></div>
+        <p class="text-sm leading-relaxed text-white/90 font-normal">
+          Этот маленький уютный уголок в сети создан специально для тебя, <span class="text-warmGold font-medium">Радость моя</span>. 
+        </p>
+        <p class="text-sm leading-relaxed text-white/80 font-light">
+          Заходи сюда в любую минуту — когда станет грустно, одиноко или просто захочется улыбнуться. Пусть каждая строчка здесь напоминает тебе, как сильно тебя ценят, берегут и любят, даже когда нас разделяют километры.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. ЖИВОЙ ТАЙМЕР В РЕАЛЬНОМ ВРЕМЕНИ -->
+    <section class="reveal space-y-4">
+      <div class="text-center space-y-1">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-warmGold text-glow">
+          Время нашей истории ⏳
+        </h2>
+        <p class="text-xs text-white/60">Каждая секунда рядом с тобой — бесценна</p>
+      </div>
+
+      <div class="glass-card-warm rounded-3xl p-5 space-y-5">
+        <!-- Переключатель трёх важных дат -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-night/70 border border-white/10">
+          <button type="button" data-timer="meet"
+            class="timer-tab py-2.5 px-2 rounded-xl text-xs font-medium transition-all duration-300 text-white/65 hover:text-white">
+            22.09.25<br><span class="text-[10px] opacity-80">Встреча</span>
+          </button>
+          <button type="button" data-timer="chat"
+            class="timer-tab py-2.5 px-2 rounded-xl text-xs font-medium transition-all duration-300 text-white/65 hover:text-white">
+            18.02.26<br><span class="text-[10px] opacity-80">Общение</span>
+          </button>
+          <button type="button" data-timer="love"
+            class="timer-tab active py-2.5 px-2 rounded-xl text-xs font-semibold transition-all duration-300 bg-gradient-to-r from-softRose/30 to-warmGold/30 text-warmGold border border-warmGold/40 shadow-lg">
+            20.10.26 ❤️<br><span class="text-[10px] opacity-95">Признание</span>
+          </button>
+        </div>
+
+        <!-- Подпись активной даты -->
+        <div class="text-center space-y-1">
+          <p id="timerTitle" class="text-sm font-medium text-softRose">
+            С момента наших взаимных чувств
+          </p>
+          <p id="timerSubtitle" class="text-xs text-white/55">
+            20 октября 2026 — день, когда сердце забилось по-новому
+          </p>
+        </div>
+
+        <!-- Сетка счётчика: Дни / Часы / Минуты / Секунды -->
+        <div class="grid grid-cols-4 gap-2.5 text-center">
+          <div class="rounded-2xl bg-night/75 border border-warmGold/20 py-3 px-1 shadow-inner">
+            <div id="t-days" class="text-2xl sm:text-3xl font-semibold text-warmGold tabular-nums">0</div>
+            <div id="t-days-label" class="text-[11px] text-white/60 mt-0.5">дней</div>
+          </div>
+          <div class="rounded-2xl bg-night/75 border border-softRose/20 py-3 px-1 shadow-inner">
+            <div id="t-hours" class="text-2xl sm:text-3xl font-semibold text-softRose tabular-nums">00</div>
+            <div id="t-hours-label" class="text-[11px] text-white/60 mt-0.5">часов</div>
+          </div>
+          <div class="rounded-2xl bg-night/75 border border-peachGlow/20 py-3 px-1 shadow-inner">
+            <div id="t-minutes" class="text-2xl sm:text-3xl font-semibold text-peachGlow tabular-nums">00</div>
+            <div id="t-minutes-label" class="text-[11px] text-white/60 mt-0.5">минут</div>
+          </div>
+          <div class="rounded-2xl bg-night/75 border border-lavenderMist/25 py-3 px-1 shadow-inner">
+            <div id="t-seconds" class="text-2xl sm:text-3xl font-semibold text-lavenderMist tabular-nums">00</div>
+            <div id="t-seconds-label" class="text-[11px] text-white/60 mt-0.5">секунд</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НАША ИСТОРИЯ (4 ГЛАВЫ) -->
+    <section class="space-y-5">
+      <div class="reveal text-center space-y-1">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-softRose text-rose-glow">
+          Главы нашей истории 📖
+        </h2>
+        <p class="text-xs text-white/60">От случайной встречи в игре до самого дорогого человека</p>
+      </div>
+
+      <!-- Вертикальный таймлайн -->
+      <div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-lavenderMist/50 before:via-softRose/50 before:to-warmGold/70">
+
+        <!-- Глава 1: 22.09.25 -->
+        <article class="reveal relative glass-card rounded-3xl p-5 space-y-3">
+          <span class="absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full bg-lavenderMist ring-4 ring-night shadow-[0_0_12px_rgba(200,182,255,0.8)]"></span>
+          
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-lavenderMist/15 text-lavenderMist border border-lavenderMist/30">
+              22.09.2025
+            </span>
+            <span class="text-[11px] text-white/50">Глава I · Начало</span>
+          </div>
+
+          <h3 class="font-hand text-2xl font-bold text-white leading-snug">
+            Случайность на тусовочном острове 🎮
+          </h3>
+
+          <p class="text-[13.5px] leading-relaxed text-white/85 font-light">
+            Мы познакомились в Free Fire. У меня была своя гильдия, я делал набор: стоял на тусовочном острове и искал людей через чат. И тут — по твоим словам, ты в тот момент по чистой случайности решила зайти в тусовку просто потому, что было скучно. Я подошёл и позвал в гильдию, ты согласилась.
+          </p>
+          <p class="text-[13.5px] leading-relaxed text-white/80 font-light">
+            Первое впечатление было особенным: ты казалась одновременно и застенчивой, и уверенной, очень доброй, без единого грубого слова. Тогда мы почти не общались — даже переписки в Telegram ещё не было. Ты играла на турнирах, в катках с моим братом и друзьями, и была для меня просто хорошей участницей гильдии. Никто из нас ещё не знал, во что это вырастет.
+          </p>
+        </article>
+
+        <!-- Глава 2: 18.02.26 -->
+        <article class="reveal relative glass-card rounded-3xl p-5 space-y-3">
+          <span class="absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full bg-peachGlow ring-4 ring-night shadow-[0_0_12px_rgba(255,190,152,0.8)]"></span>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-peachGlow/15 text-peachGlow border border-peachGlow/30">
+              18.02.2026
+            </span>
+            <span class="text-[11px] text-white/50">Глава II · Сближение</span>
+          </div>
+
+          <h3 class="font-hand text-2xl font-bold text-white leading-snug">
+            Когда появился свет и началось настоящее общение 💡
+          </h3>
+
+          <p class="text-[13.5px] leading-relaxed text-white/85 font-light">
+            Зимой я поставил гильдию на паузу — из-за войны свет отключали слишком часто. Но к середине февраля его наконец начали давать надолго, и мне безумно захотелось снова собрать стареньких ребят. Я написал тебе в игре, оставил свой Telegram, и уже утром 18 февраля пришло твоё сообщение.
+          </p>
+          <p class="text-[13.5px] leading-relaxed text-white/80 font-light">
+            С того утра мы начали играть и общаться каждый день. Ты призналась, что застенчивая и тебе непросто открываться новым людям, поэтому я старался быть рядом, помогал, ходил с тобой по другим гильдиям. Меня покорили твоя доброта, отзывчивость и даже эта милая застенчивость, а ещё — твой спокойный, невероятно нежный голос. Через три месяца я понял: ты стала для меня особенным человеком, с которым хочется проводить всё свободное время и быть тем, на кого всегда можно положиться.
+          </p>
+        </article>
+
+        <!-- Глава 3: 20.10.26 -->
+        <article class="reveal relative glass-card-warm rounded-3xl p-5 space-y-3">
+          <span class="absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full bg-softRose ring-4 ring-night shadow-[0_0_14px_rgba(247,168,184,0.95)]"></span>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-softRose/20 text-softRose border border-softRose/40">
+              20.10.2026 ❤️
+            </span>
+            <span class="text-[11px] text-softRose/80">Глава III · Признание</span>
+          </div>
+
+          <h3 class="font-hand text-2xl font-bold text-warmGold leading-snug">
+            Ночь бессонницы и самые важные слова 💌
+          </h3>
+
+          <p class="text-[13.5px] leading-relaxed text-white/90 font-light">
+            Три месяца я убеждал себя, что это просто привязанность, но сердце не обманешь — я влюбился. Каждый день слышать родной голос и молчать о чувствах становилось невыносимо. Я боялся разрушить нашу дружбу, но внутри звучало: «Сейчас или никогда». В ту ночь я не мог уснуть — с двенадцати до двух часов ночи собирал мысли в текст, пока не поставил финальную точку.
+          </p>
+          <p class="text-[13.5px] leading-relaxed text-white/85 font-light">
+            Два часа дня, ты в школе — идеальный момент. Руки дрожат, сердце колотится, я отправляю сообщение и полчаса не решаюсь зайти в Telegram от волнения. Открываю чат и вижу твои слова: <span class="text-warmGold font-medium">«эти чувства взаимны»</span>. В тот миг меня накрыла такая волна счастья, что я мог бы запитать ядерный реактор! А потом ты так мило переживала, не слишком ли кратко ответила — хотя для меня это были самые главные слова в жизни. С той секунды я больше не прячу чувства и могу говорить о них каждый день.
+          </p>
+        </article>
+
+        <!-- Глава 4: 27.11.26 -->
+        <article class="reveal relative glass-card rounded-3xl p-5 space-y-3 border-warmGold/30">
+          <span class="absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full bg-warmGold ring-4 ring-night shadow-[0_0_14px_rgba(255,213,153,0.95)]"></span>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-warmGold/20 text-warmGold border border-warmGold/40">
+              27.11.2026
+            </span>
+            <span class="text-[11px] text-warmGold/80">Глава IV · Сейчас</span>
+          </div>
+
+          <h3 class="font-hand text-2xl font-bold text-white leading-snug">
+            Месяц спустя и с каждым днём сильнее ☀️
+          </h3>
+
+          <p class="text-[13.5px] leading-relaxed text-white/85 font-light">
+            Прошёл месяц с того дня, а я люблю тебя с каждым днём всё сильнее и сильнее. Мы стали ещё ближе: делимся тем, как прошёл день, мечтами, целями и переживаниями. В тебе восхищает всё — твоя забота, искренность, чувство юмора, умение выслушать без осуждения и поддержать любую тему.
+          </p>
+          <p class="text-[13.5px] leading-relaxed text-white/80 font-light">
+            Даже находясь так далеко, ты согреваешь моё сердце, словно настоящее солнце. Сейчас внутри появилось особое чувство ответственности: мне хочется, чтобы рядом со мной ты всегда чувствовала заботу, спокойствие и полную безопасность. Я хочу, чтобы ты была счастлива — и сделаю всё, чтобы быть причиной твоей улыбки.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. БЛОК «ЗА ЧТО Я ТЕБЯ ЦЕНЮ И ЛЮБЛЮ» -->
+    <section class="reveal space-y-4">
+      <div class="text-center space-y-1">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-peachGlow text-glow">
+          За что я тебя люблю ✨
+        </h2>
+        <p class="text-xs text-white/60">То, что делает тебя неповторимой, Дашуля</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5">
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-warmGold border-warmGold/25">
+          🎙️ Безумно приятный, нежный голос
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-softRose border-softRose/25">
+          👀 Завораживающие глазки
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-peachGlow border-peachGlow/25">
+          😊 Ослепительная улыбка
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-lavenderMist border-lavenderMist/25">
+          🤭 Твой милый смех
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-white/90">
+          ✨ Красивые волосы
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-warmGold">
+          🌸 Умение радоваться мелочам
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-softRose">
+          🤍 Уют даже в тишине
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-peachGlow">
+          🛡️ Честность и душевная теплота
+        </span>
+        <span class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-lavenderMist">
+          ☀️ Греешь сердце даже на расстоянии
+        </span>
+      </div>
+    </section>
+
+    <!-- 5. ИНТЕРАКТИВНЫЙ ГЕНЕРАТОР ПОЖЕЛАНИЙ И ТЁПЛЫХ СЛОВ (28 КАРТОЧЕК) -->
+    <section class="reveal space-y-4">
+      <div class="text-center space-y-1">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-warmGold text-glow">
+          Твои лучики тепла 💛
+        </h2>
+        <p class="text-xs text-white/60">Нажимай на кнопку, когда захочется нежности и поддержки</p>
+      </div>
+
+      <div class="glass-card-warm rounded-3xl p-6 space-y-5 relative overflow-hidden">
+        <!-- Декоративное мягкое свечение внутри карточки -->
+        <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-warmGold/10 blur-2xl pointer-events-none"></div>
+
+        <!-- Счётчик открытых пожеланий -->
+        <div class="flex items-center justify-between text-[11px] text-white/55">
+          <span>Карточка нежности</span>
+          <span id="wishCounter" class="px-2.5 py-0.5 rounded-full bg-white/5 text-warmGold/90">
+            1 из 28
+          </span>
+        </div>
+
+        <!-- Контейнер самого пожелания -->
+        <div id="wishBox" class="min-h-[155px] flex flex-col justify-center items-center text-center px-2 py-3">
+          <p id="wishText" class="wish-animate text-[15px] sm:text-base leading-relaxed text-white/95 font-normal">
+            «Солнышко ясное, помни: даже если день выдался непростым, где-то есть человек, который искренне гордится тобой, верит в тебя и всегда готов выслушать без единого осуждения.»
+          </p>
+        </div>
+
+        <!-- Крупная удобная кнопка генератора -->
+        <button id="generateWishBtn" type="button"
+          class="w-full py-4 px-6 rounded-2xl font-medium text-sm sm:text-base text-night bg-gradient-to-r from-warmGold via-peachGlow to-softRose shadow-[0_8px_25px_-4px_rgba(255,213,153,0.45)] active:scale-[0.97] transition-all duration-200 flex items-center justify-center gap-2 font-semibold">
+          <span>Получить лучик тепла</span>
+          <span class="text-lg">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. ТЁПЛЫЙ ФИНАЛ И КНОПКА «ОБНЯТЬ ЧЕРЕЗ ЭКРАН» -->
+    <section class="reveal pt-2 space-y-6 text-center">
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="text-3xl animate-heartbeat">💛</div>
+        <h2 class="font-hand text-3xl font-bold text-softRose">
+          Ты всегда в моём сердце, Дашечка
+        </h2>
+        <p class="text-sm leading-relaxed text-white/80 font-light">
+          Пусть между нами сейчас километры, но моё тепло всегда рядом с тобой. Береги себя, улыбайся чаще и никогда не забывай, какое ты чудо, <span class="text-warmGold font-medium">Солнце моё ясное</span>.
+        </p>
+
+        <!-- Кнопка виртуальных объятий -->
+        <div class="pt-2">
+          <button id="hugBtn" type="button"
+            class="w-full py-4 px-6 rounded-2xl glass-card-warm border-softRose/40 text-softRose hover:text-warmGold font-medium text-sm sm:text-base active:scale-[0.97] transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg">
+            <span>Обнять через экран</span>
+            <span class="text-xl">🫂</span>
+          </button>
+        </div>
+
+        <!-- Сообщение-отклик на объятие -->
+        <p id="hugMessage" class="min-h-[24px] text-xs sm:text-sm text-warmGold font-medium opacity-0 transition-opacity duration-500">
+          Крепко-крепко обнял тебя и укутал теплом! 🤍✨
+        </p>
+      </div>
+
+      <footer class="text-[11px] text-white/40 pb-4">
+        Создано с любовью для Даши · 22.09.25 — навсегда ✨
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * 1. ФОНОВОЕ МЕРЦАЮЩЕЕ ЗВЁЗДНОЕ НЕБО
+     */
+    (function initStarfield() {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      const starCount = 55;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createStars() {
+        stars = [];
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5 + 0.4,
+            alpha: Math.random() * 0.7 + 0.15,
+            speed: Math.random() * 0.015 + 0.004,
+            phase: Math.random() * Math.PI * 2,
+            tint: i % 3 === 0 ? '#ffd599' : (i % 3 === 1 ? '#f7a8b8' : '#e6ddff')
+          });
+        }
+      }
+
+      function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(star => {
+          star.phase += star.speed;
+          const currentAlpha = star.alpha * (0.55 + 0.45 * Math.sin(star.phase));
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          ctx.fillStyle = star.tint;
+          ctx.globalAlpha = currentAlpha;
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animateStars);
+      }
+
+      resizeCanvas();
+      createStars();
+      animateStars();
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        createStars();
+      });
+    })();
+
+    /**
+     * 2. ПЛАВНАЯ СМЕНА ЛАСКОВЫХ ИМЁН В HERO-БЛОКЕ
+     */
+    (function initNameSwitcher() {
+      const names = [
+        'Дашенька ✨',
+        'Даша 💛',
+        'Дашуля 🌸',
+        'Дашечка 🤍',
+        'Радость моя ✨',
+        'Солнце ☀️',
+        'Солнце ясное 💛',
+        'Солнышко 🌷',
+        'Солнышко ясное ✨'
+      ];
+      let currentIndex = 0;
+      const nameEl = document.getElementById('affectionateName');
+      const btnEl = document.getElementById('nameSwitcherBtn');
+
+      function switchName() {
+        nameEl.classList.add('name-fade-out');
+        setTimeout(() => {
+          currentIndex = (currentIndex + 1) % names.length;
+          nameEl.textContent = names[currentIndex];
+          nameEl.classList.remove('name-fade-out');
+        }, 320);
+      }
+
+      // Автоматическая мягкая смена каждые 4.5 секунды + смена по нажатию
+      let autoInterval = setInterval(switchName, 4500);
+
+      btnEl.addEventListener('click', (e) => {
+        clearInterval(autoInterval);
+        switchName();
+        spawnParticles(e.clientX || window.innerWidth / 2, e.clientY || 140, 6);
+        autoInterval = setInterval(switchName, 5500);
+      });
+    })();
+
+    /**
+     * 3. ЖИВОЙ ТАЙМЕР ДЛЯ ТРЁХ КЛЮЧЕВЫХ ДАТ
+     */
+    (function initLiveTimer() {
+      const milestones = {
+        meet: {
+          date: new Date('2025-09-22T18:00:00'),
+          title: 'С момента нашей случайной встречи в Free Fire',
+          subtitle: '22 сентября 2025 — тусовочный остров, с которого всё началось'
+        },
+        chat: {
+          date: new Date('2026-02-18T09:00:00'),
+          title: 'С утра, когда мы начали общаться каждый день',
+          subtitle: '18 февраля 2026 — день, когда появился свет и твой голос стал родным'
+        },
+        love: {
+          date: new Date('2026-10-20T14:30:00'),
+          title: 'С момента наших взаимных чувств',
+          subtitle: '20 октября 2026 — «эти чувства взаимны» ❤️'
+        }
+      };
+
+      let activeKey = 'love';
+      const tabs = document.querySelectorAll('.timer-tab');
+      const titleEl = document.getElementById('timerTitle');
+      const subtitleEl = document.getElementById('timerSubtitle');
+
+      const daysEl = document.getElementById('t-days');
+      const hoursEl = document.getElementById('t-hours');
+      const minutesEl = document.getElementById('t-minutes');
+      const secondsEl = document.getElementById('t-seconds');
+
+      const daysLabel = document.getElementById('t-days-label');
+      const hoursLabel = document.getElementById('t-hours-label');
+      const minutesLabel = document.getElementById('t-minutes-label');
+      const secondsLabel = document.getElementById('t-seconds-label');
+
+      // Склонение русских числительных
+      function declOfNum(number, titles) {
+        const cases = [2, 0, 1, 1, 1, 2];
+        return titles[(number % 100 > 4 && number % 100 < 20) ? 2 : cases[(number % 10 < 5) ? number % 10 : 5]];
+      }
+
+      function updateTimerDisplay() {
+        const now = new Date();
+        const start = milestones[activeKey].date;
+        let diff = Math.max(0, now - start);
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = days;
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+
+        daysLabel.textContent = declOfNum(days, ['день', 'дня', 'дней']);
+        hoursLabel.textContent = declOfNum(hours, ['час', 'часа', 'часов']);
+        minutesLabel.textContent = declOfNum(minutes, ['минута', 'минуты', 'минут']);
+        secondsLabel.textContent = declOfNum(seconds, ['секунда', 'секунды', 'секунд']);
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeKey = tab.dataset.timer;
+
+          tabs.forEach(t => {
+            t.className = 'timer-tab py-2.5 px-2 rounded-xl text-xs font-medium transition-all duration-300 text-white/65 hover:text-white';
+          });
+          tab.className = 'timer-tab active py-2.5 px-2 rounded-xl text-xs font-semibold transition-all duration-300 bg-gradient-to-r from-softRose/30 to-warmGold/30 text-warmGold border border-warmGold/40 shadow-lg';
+
+          titleEl.textContent = milestones[activeKey].title;
+          subtitleEl.textContent = milestones[activeKey].subtitle;
+          updateTimerDisplay();
+        });
+      });
+
+      updateTimerDisplay();
+      setInterval(updateTimerDisplay, 1000);
+    })();
+
+    /**
+     * 4. ГЕНЕРАТОР ИЗ 28 УНИКАЛЬНЫХ ПОЖЕЛАНИЙ И ТЁПЛЫХ СЛОВ (БЕЗ ПОВТОРОВ ПО КРУГУ)
+     */
+    (function initWishesGenerator() {
+      const wishes = [
+        "Солнышко ясное, помни: даже если день выдался непростым, где-то есть человек, который искренне гордится тобой, верит в тебя и всегда готов выслушать без единого осуждения.",
+        "Доброе утро, Дашенька! Пусть сегодняшний день подарит тебе повод для той самой ослепительной улыбки, от которой у меня на душе становится светло.",
+        "Дашуля, если ты сейчас устала или загрустила — просто сделай глубокий вдох. Ты не обязана всё тащить в одиночку, я всегда рядом, чтобы поддержать тебя.",
+        "Радость моя, твой спокойный и нежный голос — моё любимое лекарство от любой суеты. Спасибо тебе просто за то, что ты есть в моей жизни.",
+        "Спокойной ночи, Солнце моё ясное. Пусть тебе приснятся самые добрые и тёплые сны, а все тревоги останутся за порогом.",
+        "Дашечка, никогда не сомневайся в себе. В тебе столько доброты, чуткости и внутреннего света, что рядом с тобой хочется становиться лучше.",
+        "Знаешь, Солнышко, даже когда мы просто молчим вдвоём — в этой тишине столько уюта и тепла, сколько не найти нигде больше.",
+        "Даша, пусть сегодня с тобой случится какая-нибудь приятная мелочь — ведь ты умеешь радоваться им так искренне, как никто другой.",
+        "Моё Солнце ясное, даже на расстоянии ты согреваешь моё сердце сильнее любого лета. Береги себя, пожалуйста.",
+        "Дашенька, если вдруг захочется выговориться, поплакать или просто помолчать — напиши мне. С тобой можно быть настоящей, без масок и стеснения.",
+        "Я обожаю твой милый смех, Дашуля! Пусть сегодня у тебя будет минимум десяток поводов засмеяться от души.",
+        "Радость моя, твои завораживающие глазки и улыбка заслуживают того, чтобы светиться от счастья каждый день. Я очень постараюсь быть для этого причиной.",
+        "Дашечка, помни: рядом со мной ты всегда в безопасности. Никакого осуждения — только тепло, забота и понимание.",
+        "Солнце моё, если в школе или делах сегодня что-то не заладилось — не расстраивайся. Ты умничка, и у тебя обязательно всё получится!",
+        "С каждым днём я люблю тебя всё сильнее, Дашенька. Ты превратила обычные вечера в самое ценное время суток.",
+        "Дашуля, спасибо за твою честность и открытость. Доверие между нами — это то, чем я дорожу больше всего на свете.",
+        "Солнышко ясное, пусть этот день будет к тебе таким же добрым и мягким, как ты добра ко всем окружающим.",
+        "Когда я вспоминаю то самое сообщение «эти чувства взаимны», внутри до сих пор разливается невероятное тепло. Спасибо тебе за это счастье, Даша!",
+        "Дашечка, не забывай сегодня вкусно покушать, попить тёплого чаю и немного отдохнуть. Твоё самочувствие для меня на первом месте.",
+        "Радость моя, ты удивительным образом сочетаешь в себе нежную застенчивость и невероятную внутреннюю силу. Восхищаюсь тобой!",
+        "Пусть у тебя сегодня будет лёгкое настроение, Солнце! А если тучки всё-таки набегут — заходи сюда, я уже отправил тебе лучик тепла.",
+        "Дашенька, мне так нравится, как легко ты подхватываешь любую тему для разговора. С тобой никогда не бывает скучно ни минуты.",
+        "Дашуля, пусть все твои цели и мечты обязательно сбудутся. А я буду рядом, чтобы радоваться каждой твоей победе.",
+        "Солнышко, даже если нас разделяют километры, мыслями я всегда держу тебя за руку и оберегаю от любых невзгод.",
+        "Дашечка, твои красивые волосы, нежный голос и добрая душа — для меня нет никого прекраснее тебя во всём мире.",
+        "Если перед сном в голову лезут лишние переживания, Радость моя, просто вспомни: тебя очень сильно любят и ценят. Закрывай глазки и отдыхай.",
+        "Спасибо той случайности на тусовочном острове и тому февральскому утру, которые подарили мне тебя, Солнце ясное.",
+        "Дашенька, ты — моё главное вдохновение и самое тёплое чудо. Улыбнись прямо сейчас, тебе это так идёт! 💛"
+      ];
+
+      let remainingIndices = [];
+      let currentWishIndex = 0;
+
+      const wishTextEl = document.getElementById('wishText');
+      const wishCounterEl = document.getElementById('wishCounter');
+      const generateBtn = document.getElementById('generateWishBtn');
+
+      // Инициализируем пул индексов (кроме 0-го, который уже показан при загрузке)
+      function refillPool(excludeIndex) {
+        remainingIndices = [];
+        for (let i = 0; i < wishes.length; i++) {
+          if (i !== excludeIndex) {
+            remainingIndices.push(i);
+          }
+        }
+      }
+
+      refillPool(0);
+
+      generateBtn.addEventListener('click', (e) => {
+        if (remainingIndices.length === 0) {
+          refillPool(currentWishIndex);
+        }
+
+        const randomPos = Math.floor(Math.random() * remainingIndices.length);
+        currentWishIndex = remainingIndices.splice(randomPos, 1)[0];
+
+        // Перезапуск анимации текста
+        wishTextEl.classList.remove('wish-animate');
+        void wishTextEl.offsetWidth; // принудительный reflow
+        wishTextEl.textContent = `«${wishes[currentWishIndex]}»`;
+        wishTextEl.classList.add('wish-animate');
+
+        wishCounterEl.textContent = `${currentWishIndex + 1} из ${wishes.length}`;
+
+        // Эффект искорок и сердечек от кнопки
+        const rect = generateBtn.getBoundingClientRect();
+        const x = e.clientX || (rect.left + rect.width / 2);
+        const y = e.clientY || (rect.top + rect.height / 2);
+        spawnParticles(x, y, 10);
+      });
+    })();
+
+    /**
+     * 5. КНОПКА «ОБНЯТЬ ЧЕРЕЗ ЭКРАН» И ВИЗУАЛЬНЫЕ ЭФФЕКТЫ ЧАСТИЦ
+     */
+    function spawnParticles(originX, originY, count = 8) {
+      const symbols = ['💛', '✨', '🤍', '🌸', '☀️', '💕'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle text-base select-none';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5 - 0.25);
+        const distance = 60 + Math.random() * 90;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 35;
+        const rot = (Math.random() * 60 - 30) + 'deg';
+
+        el.style.left = originX + 'px';
+        el.style.top = originY + 'px';
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.style.setProperty('--rot', rot);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    (function initHugButton() {
+      const hugBtn = document.getElementById('hugBtn');
+      const hugMessage = document.getElementById('hugMessage');
+      const hugPhrases = [
+        'Крепко-крепко обнял тебя и укутал теплом, Дашенька! 🤍✨',
+        'Самые нежные объятия для моего Солнышка ясного! 🫂💛',
+        'Прижал к сердцу даже через сотни километров, Радость моя! ✨',
+        'Ты в тепле и безопасности, Дашуля. Обнимаю изо всех сил! 🤍'
+      ];
+      let hugIdx = 0;
+
+      hugBtn.addEventListener('click', (e) => {
+        // Тёплая волна на весь экран
+        const wave = document.createElement('div');
+        wave.className = 'hug-wave';
+        document.body.appendChild(wave);
+        setTimeout(() => wave.remove(), 1550);
+
+        // Искорки и сердечки
+        const rect = hugBtn.getBoundingClientRect();
+        const x = e.clientX || (rect.left + rect.width / 2);
+        const y = e.clientY || (rect.top + rect.height / 2);
+        spawnParticles(x, y, 14);
+
+        // Нежное сообщение
+        hugMessage.style.opacity = '0';
+        setTimeout(() => {
+          hugMessage.textContent = hugPhrases[hugIdx];
+          hugIdx = (hugIdx + 1) % hugPhrases.length;
+          hugMessage.style.opacity = '1';
+        }, 150);
+      });
+    })();
+
+    /**
+     * 6. ПЛАВНОЕ ПОЯВЛЕНИЕ КАРТОЧЕК ПРИ ПРОКРУТКЕ
+     */
+    (function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -20px 0px'
+      });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
